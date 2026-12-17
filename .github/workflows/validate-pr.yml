@@ -14,10 +14,9 @@ on:
       - edited
   merge_group:
 
-# run only latest workflow, cancel other runs of this workflow
-concurrency:
-  group: validate-pr-${{ github.ref }}
-  cancel-in-progress: true
+# No `concurrency` group on purpose: "Validate PR" is a required check. A run cancelled before its job starts leaves
+# a check suite with no check run, and the merge box can then show the check as "Expected" until a manual re-run.
+# Each run reads the PR live through the API, so a run that is not cancelled cannot report a stale title or body.
 
 env:
   FORCE_COLOR: '1'
